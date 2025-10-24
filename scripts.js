@@ -12,7 +12,10 @@ function speak() {
     let utterance = new SpeechSynthesisUtterance(textToSpeak);
 
     utterance.addEventListener('boundary', handleWordChange);
+    utterance.addEventListener('end', handleSpeechFinish);
+    utterance.rate = 2;
     speechSynthesis.speak(utterance);
+
 }
 
 function stop() {
@@ -24,6 +27,11 @@ function handleWordChange(event) {
     const index = event.charIndex;
     const offset = event.charLength
     highlightWord(index, offset);
+}
+
+function handleSpeechFinish() {
+    console.log('end event fired');
+    highlight.clear()
 }
 
 function highlightWord(index, offset) {
